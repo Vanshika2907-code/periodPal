@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿# Period Pal
 
 Period Pal is a React, TypeScript and Vite menstrual wellness application with an Express API. Supabase Auth provides email/password accounts; Supabase PostgreSQL stores the existing 13-table logical schema and Row Level Security (RLS) scopes records to the authenticated account. Features include cycle history and estimates, calendar, daily wellness, PCOS journals and assessments, student events/check-ins, Indian nutrition preferences and saved meals, dashboard analytics, Ask Period Pal, JSON export, account backup/restore, and date-range PCOS PDF reports.
@@ -87,3 +88,7 @@ npm audit
 No Supabase credentials are stored in the repository. The project owner reports that all 13 SQL tables were created in Supabase; RLS isolation across two actual accounts and the SQLite import have not been verified in this environment. Do not claim public deployment readiness until you verify all RLS policies, configure email/redirect URLs, import and compare the real data if needed, and pass `npm run test:rls` with two test accounts.
 
 Before public deployment, use HTTPS, a restricted network/runtime secret store, correct Supabase Auth redirect/SMTP settings, monitored backups and restore drills, production rate limits, and a privacy/legal review for health records. Keep the service-role/secret key restricted to the trusted importer. Ask Period Pal does not send questions or saved health history to an external AI provider. Exports/backups are sensitive downloaded files and must be stored securely.
+=======
+# periodPal
+Period Pal is a PCOS-aware menstrual health and wellness platform that helps users track their cycles, understand hormonal health, access personalized self-care and nutrition guidance, and manage period-related challenges with an integrated Student Mode. Built to make menstrual health tracking smarter, simpler, and more accessible.
+>>>>>>> 82c8872ac3e24e0f4bee580caa46780b94beb053

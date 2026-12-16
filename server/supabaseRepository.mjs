@@ -1,3 +1,5 @@
+import { throwIfSupabaseError } from './supabaseErrors.mjs'
+
 const blank = {
   profile: { name: 'Friend', diet: 'Vegetarian', weight: '', height: '', age: '', healthConditions: '' },
   cycles: [], logs: [], pcosResult: null, studentEvents: [], setupComplete: false,
@@ -6,7 +8,7 @@ const blank = {
   completedSuggestions: [], savedSuggestions: [],
 }
 
-function throwIfError(result) { if (result.error) throw new Error('Cloud database request failed.'); return result.data }
+function throwIfError(result) { return throwIfSupabaseError(result) }
 function stamp() { return new Date().toISOString() }
 function toArray(value) { return Array.isArray(value) ? value.filter((row) => row && typeof row.id === 'string' && row.id) : [] }
 

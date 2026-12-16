@@ -1,9 +1,9 @@
 import { createClient } from '@supabase/supabase-js'
 
 export function supabaseConfig(env = process.env) {
-  const url = env.SUPABASE_URL
-  const key = env.SUPABASE_PUBLISHABLE_KEY
-  if (!url || !key) throw new Error('Supabase is not configured. Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in the server environment.')
+  const url = env.SUPABASE_URL || env.VITE_SUPABASE_URL
+  const key = env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY
+  if (!url || !key) throw new Error('Supabase is not configured. Set the project URL and publishable/anon key in the server environment.')
   return { url, key }
 }
 

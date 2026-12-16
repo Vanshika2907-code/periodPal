@@ -1,4 +1,5 @@
 import { deleteUserNotes, deleteUserRecord, emptyUserData, listUserAssessments, listUserNotes, readUserData, saveUserData, saveUserNote, clearUserData, saveSnapshot, saveUserRecord, saveProfileRow, savePreferencesRow, saveSettingRows } from '../supabaseRepository.mjs'
+import { throwIfSupabaseError } from '../supabaseErrors.mjs'
 import { getMeals } from '../../src/lib/indianMeals.ts'
 
 export class HttpError extends Error { constructor(status, message) { super(message); this.status = status } }
@@ -11,7 +12,7 @@ const validDate = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) 
 const allowed = { cycles:['id','startDate','endDate','flow','pain','symptoms','mood','energy','notes','sleepHours','stress','exercise','discharge'], logs:['id','date','symptoms','mood','energy','pain','concentration','stress','sleepHours','sleepQuality','productivity','exercise','discharge','notes'], wellness:['id','date','energy','mood','concentration','stress','sleepHours','sleepQuality','pain','productivity','symptoms','notes'], pcos:['id','date','symptoms','startedAt','notes','mood','energy','sleepHours','exercise','nutrition','waterGlasses','medication'], studentEvents:['id','date','title','category','time','checklist','reminderDays','useSymptomContext','topics','availableHours','rescueTasks','reflection'], savedMeals:['id','name','date','meal','notes'] }
 const aliases = { cycles:'cycles', logs:'logs', dailyLogs:'logs', 'daily-logs':'logs', 'student-checkins':'logs', wellness:'wellness', wellnessCheckins:'wellness', 'wellness-checkins':'wellness', pcos:'pcos', pcosEntries:'pcos', 'pcos-entries':'pcos', studentEvents:'studentEvents', 'student-events':'studentEvents', savedMeals:'savedMeals', 'saved-meals':'savedMeals' }
 const bad = (message) => { throw new HttpError(400,message) }
-const ensure = (result) => { if(result.error) throw new Error('Cloud database request failed.'); return result.data }
+const ensure = (result) => throwIfSupabaseError(result)
 
 export async function data(client, userId) { return readUserData(client,userId) }
 export async function list(client,userId,collection,query={}) {

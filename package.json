@@ -9,10 +9,11 @@
   "scripts": {
     "dev": "node --env-file-if-exists=.env server/dev.mjs",
     "vite": "vite",
+    "start": "node --env-file-if-exists=.env server/index.mjs",
     "server": "node --env-file-if-exists=.env server/index.mjs",
     "migrate:supabase": "node --env-file-if-exists=.env server/migrateSupabase.mjs",
     "mcp:health": "node server/mcp/healthKnowledgeServer.mjs",
-    "test:api": "node --test server/api.test.mjs server/ai.test.mjs server/knowledge.test.mjs server/frontendIntegration.test.mjs server/report.test.mjs server/security.test.mjs server/bloomverse.test.mjs src/lib/studentPlanner.test.ts",
+    "test:api": "node --test server/api.test.mjs server/ai.test.mjs server/knowledge.test.mjs server/frontendIntegration.test.mjs server/report.test.mjs server/security.test.mjs server/bloomverse.test.mjs server/deployment.test.mjs server/supabaseErrors.test.mjs src/lib/studentPlanner.test.ts",
     "test:rls": "node --env-file-if-exists=.env --test server/rls.integration.test.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",

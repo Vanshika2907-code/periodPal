@@ -38,6 +38,10 @@ npm run dev
 
 The command runs the API and Vite frontend. Open the local Vite URL. The API defaults to `127.0.0.1:8787`; set `HOST=0.0.0.0` only for a container or hosting platform that requires it. Without Supabase URL and publishable key, the app displays setup instructions and the API refuses to start rather than falling back to SQLite.
 
+## Deploy on Render
+
+Deploy this repository as one **Web Service**, using the included [`render.yaml`](render.yaml) Blueprint. It builds the Vite frontend and starts Express with `npm start`; Express serves both `dist/` and the authenticated `/api/*` routes on Render's `$PORT`. A Render Static Site alone cannot serve the account API and will return 404 for `/api/data` and record writes. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Render to your project URL and public publishable/anon key. These are read at build time and the backend reuses the same public values, so trigger a new deploy after changing them. `VITE_SUPABASE_ANON_KEY` is accepted as a legacy key-name alternative. Never use a Supabase secret/service-role key in a `VITE_` variable.
+
 Users can register, confirm their email, sign in, request a reset email, update a reset password, and sign out. Supabase JS restores and refreshes the auth session. Health records are not kept in browser localStorage; the browser stores only the Supabase auth session managed by the SDK. When a user signs out, the account-scoped React state unmounts.
 
 ## PostgreSQL schema and ownership

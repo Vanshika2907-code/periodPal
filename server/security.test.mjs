@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { supabaseConfig } from './supabaseClient.mjs'
 
 test('cloud schema enables owner-scoped RLS CRUD policies on every SQLite logical table',async()=>{
   const sql=await readFile(new URL('../supabase/migrations/202612130001_initial_period_pal.sql',import.meta.url),'utf8')
@@ -20,8 +21,17 @@ test('runtime server uses a publishable key and user token; secret key is confin
   const runtime=await readFile(new URL('./supabaseClient.mjs',import.meta.url),'utf8')
   const importer=await readFile(new URL('./migrateSupabase.mjs',import.meta.url),'utf8')
   assert.match(runtime,/SUPABASE_PUBLISHABLE_KEY/)
+  assert.match(runtime,/SUPABASE_ANON_KEY/)
+  assert.match(runtime,/VITE_SUPABASE_PUBLISHABLE_KEY/)
   assert.match(runtime,/Authorization: `Bearer \$\{accessToken\}`/)
   assert.doesNotMatch(runtime,/SUPABASE_SECRET_KEY/)
   assert.match(importer,/SUPABASE_SECRET_KEY/)
   assert.match(importer,/readOnly: true/)
+})
+
+test('server accepts canonical and legacy public Supabase environment names',()=>{
+  assert.deepEqual(supabaseConfig({SUPABASE_URL:'https://project.supabase.co',SUPABASE_PUBLISHABLE_KEY:'public-key'}),{url:'https://project.supabase.co',key:'public-key'})
+  assert.deepEqual(supabaseConfig({SUPABASE_URL:'https://project.supabase.co',SUPABASE_ANON_KEY:'public-key'}),{url:'https://project.supabase.co',key:'public-key'})
+  assert.deepEqual(supabaseConfig({VITE_SUPABASE_URL:'https://project.supabase.co',VITE_SUPABASE_PUBLISHABLE_KEY:'public-key'}),{url:'https://project.supabase.co',key:'public-key'})
+  assert.deepEqual(supabaseConfig({VITE_SUPABASE_URL:'https://project.supabase.co',VITE_SUPABASE_ANON_KEY:'public-key'}),{url:'https://project.supabase.co',key:'public-key'})
 })

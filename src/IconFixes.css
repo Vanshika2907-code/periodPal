@@ -1,0 +1,64 @@
+/* Keep decorative icons crisp and independent of the active system font. */
+.decor-heart svg,
+.decor-flower svg {
+  width: 1em;
+  height: 1em;
+  stroke-width: 1.4;
+}
+
+.brand-flower svg,
+.welcome-spark svg,
+.wellness-icon svg,
+.suggestion-flower svg,
+.pcos-landing-art > i svg {
+  display: block;
+}
+
+.brand-flower svg,
+.welcome-spark svg {
+  width: 21px;
+  height: 21px;
+}
+
+.welcome-spark {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.illustration-bowl svg {
+  width: 52px;
+  height: 52px;
+  color: #9b6872;
+}
+
+.food-illustration > i svg {
+  width: 21px;
+  height: 21px;
+}
+
+.meal-card-top > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: #9c6973;
+}
+
+.meal-card-top > span svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.7;
+}
+
+.meal-card .button-quiet svg,
+.suggestion-actions button svg {
+  vertical-align: middle;
+}
+
+.wellness-icon,
+.suggestion-flower,
+.pcos-landing-art > i {
+  display: grid;
+  place-items: center;
+}
